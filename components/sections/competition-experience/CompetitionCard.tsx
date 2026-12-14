@@ -65,6 +65,22 @@ export default function CompetitionCard({
         )}
       />
 
+      {/* Second photo crossfades over the cover, so both show on the card */}
+      {item.gallery?.[0] && (
+        <Image
+          src={item.gallery[0].src}
+          alt={item.gallery[0].alt}
+          fill
+          quality={80}
+          sizes={
+            item.size === "large"
+              ? "(min-width: 1024px) 50vw, (min-width: 640px) 66vw, 100vw"
+              : "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          }
+          className="animate-card-crossfade object-cover opacity-0 motion-reduce:animate-none"
+        />
+      )}
+
       {/* Gradient overlay for text legibility */}
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-competition-card-overlay-from via-competition-card-overlay-from/20 to-competition-card-overlay-to"

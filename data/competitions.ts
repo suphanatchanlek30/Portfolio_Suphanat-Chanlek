@@ -23,6 +23,8 @@ export type CompetitionItem = {
   category: CompetitionCategory;
   /** Path under /public */
   image: string;
+  /** Extra photos shown in the detail modal (3:2) */
+  gallery?: { src: string; alt: string }[];
   /** Bento grid sizing - "large" spans 2x2, "normal" spans 1x1 */
   size: "large" | "normal";
   /** Short one-liner shown under the title in the modal header */
@@ -56,6 +58,26 @@ export const competitionItems: CompetitionItem[] = [
     role: "Level 3 AI internship at Connected Tech Co., Ltd. - designed and deployed AEGIS end-to-end, from pose-guided ROI extraction to edge deployment.",
     techStack: ["Machine Learning", "Computer Vision", "NLP", "LLMs & RAG", "Edge AI"],
     achievement: "Silver Medal - Super AI Engineer Season 6 (150 / 10,457+ applicants, Levels 1–3)",
+  },
+  {
+    id: "kbtg-kampus-hackathon",
+    title: "KBTG Kampus Hackathon 2026 - Intern Edition",
+    organizer: "KASIKORN Business-Technology Group (KBTG)",
+    year: "2026",
+    category: "hackathon",
+    image: "/competition_experience/KBTG/kbtg-kampus-hackathon-2026-pitching.png",
+    gallery: [
+      {
+        src: "/competition_experience/KBTG/kbtg-kampus-hackathon-2026-group.jpg",
+        alt: "Finalist teams on stage at KBTG Kampus Hackathon Pitching Day",
+      },
+    ],
+    size: "large",
+    summary: "Top 3 Finalist - Track 1: Software Engineering & Quality.",
+    description:
+      "Built P Sure, a rental-deposit escrow prototype: tenants hold funds in their own account and release them in stages (after viewing, after move-in), with automatic refunds on expiry. Implemented a server-side deal state machine, idempotent APIs, and a simulated ledger, backed by visual regression, end-to-end, and integration tests.",
+    techStack: ["Next.js", "TypeScript", "Go", "PostgreSQL", "Playwright", "Terraform", "AWS"],
+    achievement: "Top 3 Finalist - Software Engineering & Quality Track",
   },
   {
     id: "sci-soft-power-hackathon",

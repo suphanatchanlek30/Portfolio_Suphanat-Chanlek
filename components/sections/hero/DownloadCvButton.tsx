@@ -11,14 +11,14 @@ type DownloadCvButtonProps = {
 
 /**
  * CTA button for downloading/viewing CV.
- * Opens the PDF in a new tab for viewing, with download option.
+ * One click downloads the PDF and opens a preview of it in a new tab.
  */
 export default function DownloadCvButton({ className }: DownloadCvButtonProps) {
   return (
     <a
       href={heroContent.cta.href}
-      target="_blank"
-      rel="noreferrer noopener"
+      download={heroContent.cta.fileName}
+      onClick={() => window.open(heroContent.cta.href, "_blank", "noopener,noreferrer")}
       className={cn(
         "group relative inline-flex items-center gap-2 overflow-hidden",
         "rounded-lg px-5 py-2.5 text-xs font-semibold sm:px-7 sm:py-3 sm:text-sm",

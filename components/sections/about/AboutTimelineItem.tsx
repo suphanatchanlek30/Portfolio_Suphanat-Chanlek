@@ -75,15 +75,41 @@ export default function AboutTimelineItem({
           </div>
         </div>
 
-        {/* Title */}
-        <h4 className="mb-2 text-[15px] font-medium text-about-text">
-          {item.title}
-        </h4>
+        {item.roles ? (
+          /* Several roles at the same organization */
+          <div className="flex flex-col gap-5">
+            {item.roles.map((role) => (
+              <div key={role.title}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="text-[15px] font-medium text-about-text">
+                    {role.title}
+                  </h4>
+                  <span className="rounded-full bg-about-tag-bg px-2 py-0.5 font-mono text-[11px] text-about-tag-text">
+                    {role.employment}
+                  </span>
+                </div>
+                <span className="mt-1 mb-2 block font-mono text-[11px] text-about-muted">
+                  {role.period}
+                </span>
+                <p className="max-w-lg text-sm leading-relaxed text-about-muted">
+                  {role.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            {/* Title */}
+            <h4 className="mb-2 text-[15px] font-medium text-about-text">
+              {item.title}
+            </h4>
 
-        {/* Description */}
-        <p className="max-w-lg text-sm leading-relaxed text-about-muted">
-          {item.description}
-        </p>
+            {/* Description */}
+            <p className="max-w-lg text-sm leading-relaxed text-about-muted">
+              {item.description}
+            </p>
+          </>
+        )}
       </div>
     </motion.div>
   );
