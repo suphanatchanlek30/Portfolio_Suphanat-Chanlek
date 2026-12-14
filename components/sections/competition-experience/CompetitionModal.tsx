@@ -3,6 +3,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 
 import type { CompetitionItem } from "@/data/competitions";
@@ -118,6 +119,22 @@ export default function CompetitionModal({
               <p className="text-sm leading-relaxed text-competition-modal-text sm:text-[15px]">
                 {item.description}
               </p>
+
+              {/* Extra photos */}
+              {item.gallery?.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="relative aspect-[3/2] w-full overflow-hidden rounded-lg border border-competition-modal-border"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 640px) 704px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
 
               {/* Role */}
               {item.role && (

@@ -2,14 +2,23 @@
 
 /** About section content - data only, no styling. */
 
+export type TimelineRole = {
+  title: string;
+  employment: string;
+  period: string;
+  description: string;
+};
+
 export type TimelineItem = {
   id: string;
   type: "education" | "experience" | "training";
-  title: string;
   organization: string;
   period: string;
-  description: string;
   logo?: string;
+  /** Single-role entries use title + description; multi-role entries use roles. */
+  title?: string;
+  description?: string;
+  roles?: TimelineRole[];
 };
 
 export const aboutContent = {
@@ -29,12 +38,25 @@ export const timelineItems: TimelineItem[] = [
   {
     id: "tcc-technology",
     type: "experience",
-    title: "Application Developer (Internship & Part-Time)",
     organization: "T.C.C. Technology Co., Ltd.",
     period: "Jun 2026 – Present",
-    description:
-      "Building backend services for enterprise applications - designing APIs and business logic, and integrating services in Dockerized environments with solid Git workflows.",
     logo: "/about/experience/tcc_technology-logo.png",
+    roles: [
+      {
+        title: "AI & Data Engineer",
+        employment: "Part-Time",
+        period: "Sep 2026 – Present",
+        description:
+          "Working with the data team on LLM-powered projects, from data ingestion to validation. Fine-tuned PaddleOCR for handwritten digits and building a warehouse vision PoC with YOLO11s and DINOv2.",
+      },
+      {
+        title: "Application Developer",
+        employment: "Internship",
+        period: "Jun 2026 – Aug 2026",
+        description:
+          "Built backend APIs for SOOK, a food delivery platform on microservices. Hardened access control (IDOR), fixed memory leaks, added APM tracing, and planned a safe refactor of the legacy coupon system.",
+      },
+    ],
   },
   {
     id: "lab-tonkit",

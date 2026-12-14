@@ -148,6 +148,14 @@ html {
 }
 
 @theme inline {
+  --animate-card-crossfade: card-crossfade 8s ease-in-out infinite;
+
+  @keyframes card-crossfade {
+    0%, 40% { opacity: 0; }
+    50%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-navbar-bg: var(--navbar-bg);

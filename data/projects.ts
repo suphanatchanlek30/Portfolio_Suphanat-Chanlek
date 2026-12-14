@@ -46,6 +46,56 @@ export const projectItems: ProjectItem[] = [
     techStack: ["Next.js", "Nest.js", "Tailwind CSS", "TypeScript", "PostgreSQL"],
   },
   {
+    id: "bmv-showtime",
+    title: "Big Mountain Village 2026 Showtime",
+    tagline: "3,300+ users in 7 days - plan your festival schedule, live.",
+    description:
+      "A showtime planner for Big Mountain Village 2026, a two-day music festival with 94 shows across 5 stages and a Silence Disco. Festival-goers pick the artists they want to see, catch overlapping set times before they happen, share their schedule with friends, and follow what's on stage in real time. It reached 3,300+ users within 7 days, ranked #1 in search results, and consistently served 1,000+ concurrent users during the event.",
+    image: "/projects/Big-Mountain-Music-Village-ShowTime.png",
+    techStack: ["Next.js", "Tailwind CSS", "Vercel", "SEO"],
+    link: {
+      label: "Visit Live Site",
+      href: "https://big-mountain-music-village-showtime.vercel.app",
+    },
+  },
+  {
+    id: "doh-bim-dashboard",
+    title: "DOH BIM Dashboard",
+    tagline: "Manage and compare BIM models for highway construction.",
+    description:
+      "A web platform for managing BIM models and tracking construction projects for Thailand's Department of Highways. Teams keep each project's details, documents, and models in one place; uploaded IFC files are converted to 3D automatically and viewed in the browser, where users can inspect individual elements and compare a model with its previous version to see what was added, moved, or removed. It also covers model approval and 4D progress tracking.",
+    image: "/projects/DOH-BIM-Dashboard.png",
+    techStack: ["Next.js", "Go (Fiber)", "PostgreSQL", "GORM", "Tailwind CSS", "Docker", "Amazon S3", "Cloudflare"],
+    role: "Built the 3D viewer and responsive UI, plus the backend API for IFC conversion and file storage.",
+  },
+  {
+    id: "thai-gov-processor",
+    title: "Thai Gov Photo & Doc Processor",
+    tagline: "Build once, promote everywhere - CI/CD and GitOps on AWS.",
+    description:
+      "A web app that resizes photos and merges PDFs to the strict file specs of Thai government application systems, built as a real workload for a team-style delivery pipeline from scratch. Uploads are processed in memory, and only the results are stored, in an S3 bucket that expires them automatically. Terraform provisions the AWS infrastructure and K3s runs the app. Jenkins lints, tests, builds, and blocks critical vulnerabilities with Trivy, then Argo CD deploys from Git. Each image is built once and promoted unchanged from dev to staging to production, with zero-downtime rolling updates, post-deploy smoke tests, rollback by git revert, nightly Terraform drift checks, and Discord alerts.",
+    image: "/projects/Thai-Gov-Processor-card.png",
+    techStack: ["K3s", "Argo CD", "Terraform", "Jenkins", "Trivy", "AWS EC2", "Amazon ECR", "Amazon S3", "Docker", "Go (Gin)", "Next.js"],
+    role: "Built the app, the AWS infrastructure, and the CI/CD and GitOps pipeline end to end.",
+    link: {
+      label: "View on GitHub",
+      href: "https://github.com/suphanatchanlek30/Thai-Gov-Processor",
+    },
+  },
+  {
+    id: "ai-master-atlas",
+    title: "AI Master Atlas",
+    tagline: "46 chapters of AI reference docs, from basics to advanced.",
+    description:
+      "A searchable AI reference in Thai that covers the whole field in one place: 46 chapters across 8 categories, from math foundations and classical ML to deep learning, LLMs and RAG, evaluation, and MLOps. Readers search any topic, model, or term, read a short summary, adjust values in interactive examples, and go deeper when they need to. It also has a model-selection guide for 21 problem types with baselines and metrics, a model index, a metrics reference with worked calculations, and a bank of 52 interview questions with a 32-term glossary.",
+    image: "/projects/AI-Master-Atlas-card.png",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    link: {
+      label: "Visit Live Site",
+      href: "https://ai-atlas-gamma-green.vercel.app/",
+    },
+  },
+  {
     id: "wasty-website",
     title: "Wasty - SOS Spark Project",
     tagline: "Landing page turning surplus food into support.",
@@ -62,16 +112,6 @@ export const projectItems: ProjectItem[] = [
       "K Sure is a prototype built for KBTG Kampus Hackathon 2026 (Intern Edition, Software Engineering & Quality track) to fight rental-deposit scams. Instead of transferring a booking fee and deposit upfront, the tenant holds the money in their own account and releases it step by step: the booking fee after viewing the room, the deposit after moving in. Unreleased funds are refunded automatically if the deal expires or is cancelled, and the tenant is warned before transferring money outside the deal. Landlords create a deal and share a QR code, then follow its status in real time. Under the hood, a server-side state machine checks role, status, ownership, and version on every transition, with idempotent requests, optimistic concurrency, and a simulated ledger. All 14 screens are covered by Playwright E2E and visual regression tests against the Figma designs, and the demo is deployed with Terraform on AWS EC2 and Vercel. All money and identity data is simulated.",
     image: "/projects/K-Sure.png",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Go (Fiber)", "PostgreSQL", "Playwright", "Docker", "Terraform", "AWS EC2", "Vercel"],
-  },
-  {
-    id: "doh-bim-dashboard",
-    title: "DOH BIM Dashboard",
-    tagline: "Track construction progress in 3D, floor by floor.",
-    description:
-      "A web platform for viewing 3D building models (BIM/IFC) and tracking construction progress floor by floor. The 3D viewer and responsive UI offer floor isolation, measurement, section cuts, element search, and clash reporting, with model elements color-coded by work status. The NestJS backend converts uploaded IFC files, stores them on MinIO (S3), and imports/exports CSV, Excel, and MS Project files. Organized as a monorepo with shared types between frontend and backend, deployed with Docker Compose, and backed by automated tests plus improvements to page load speed and accessibility.",
-    image: "/projects/DOH Dashboard.png",
-    techStack: ["React", "NestJS", "TypeScript", "Tailwind CSS", "PostgreSQL", "MinIO"],
-    role: "Built the 3D viewer and responsive UI, plus the backend API for IFC conversion, file storage, and data import/export.",
   },
   {
     id: "federated-learning-dashboard",
